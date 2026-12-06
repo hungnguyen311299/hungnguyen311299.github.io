@@ -9,15 +9,15 @@ redirect_from:
 
 ## General Information
 
-I am a PhD student in Electrical Engineering (Signal and Image Processing) at the University of California San Diego, United States, co-advised by Distinguished Professors [Truong Nguyen](https://jacobsschool.ucsd.edu/people/profile/truong-q-nguyen) and [Pamela Cosman](https://jacobsschool.ucsd.edu/node/3287), Chair of the ECE Department. 
+I am a PhD student in Electrical Engineering (Signal and Image Processing) at the University of California San Diego, United States, co-advised by Distinguished Professors [Truong Nguyen](https://jacobsschool.ucsd.edu/people/profile/truong-q-nguyen) and [Pamela Cosman](https://jacobsschool.ucsd.edu/node/3287).
 
 I am affiliated with the [Video Processing Lab](https://sites.google.com/view/ucsdvpl/), supervised by Prof. Truong Nguyen. My research integrates signal processing-inspired methods, especially frequency-domain learning through Fourier, cosine, and wavelet transforms, into modern computer vision and robot learning architectures to impose useful priors for detail learning, regularization and compression. My research agenda is available [here]({{ '/files/agenda.pdf' | relative_url }}). 
 
-I am fortunate to have been fully funded by the [ECE Department](https://ece.ucsd.edu/) and [Center for Wireless Communications](https://cwc.ucsd.edu/) Fellowships (for PhD studies), the Vingroup [Scholarship](https://scholarships.vinuni.edu.vn/) (for MS studies) and the Panasonic Asia [Scholarship](https://holdings.panasonic/global/corporate/sustainability/citizenship/scholarship.html) (for BEng studies). My latest resume is available [here]({{ '/files/resume.pdf' | relative_url }}).
+<!-- I am fortunate to have been fully funded by the [ECE Department](https://ece.ucsd.edu/) and [Center for Wireless Communications](https://cwc.ucsd.edu/) Fellowships (for PhD studies), the Vingroup [Scholarship](https://scholarships.vinuni.edu.vn/) (for MS studies) and the Panasonic Asia [Scholarship](https://holdings.panasonic/global/corporate/sustainability/citizenship/scholarship.html) (for BEng studies). My latest resume is available [here]({{ '/files/resume.pdf' | relative_url }}). -->
 
 Hailing from [Saigon/Ho Chi Minh City](https://en.wikipedia.org/wiki/Ho_Chi_Minh_City), my Vietnamese 🇻🇳 name is *Nguyễn Ngọc Duy Hưng*.
 
-## News
+<!-- ## News
 
 \[07/2026\] A [paper](https://arxiv.org/abs/2507.16119) is accepted to [the 2026 ICAISF conference](https://www.icaisf.com/).
 
@@ -29,7 +29,7 @@ Hailing from [Saigon/Ho Chi Minh City](https://en.wikipedia.org/wiki/Ho_Chi_Minh
 
 \[06/2025\] A [paper](https://arxiv.org/abs/2506.23042) is accepted to [the 2025 ICCV Workshop](https://eclr-workshop.github.io/).
 
-\[05/2025\] Two papers ([paper 1](https://arxiv.org/abs/2507.00739), [paper 2](https://arxiv.org/abs/2507.00743)) are accepted to [the 2025 EUSIPCO conference](https://eusipco2025.org/).
+\[05/2025\] Two papers ([paper 1](https://arxiv.org/abs/2507.00739), [paper 2](https://arxiv.org/abs/2507.00743)) are accepted to [the 2025 EUSIPCO conference](https://eusipco2025.org/). -->
 
 ## Contact
 

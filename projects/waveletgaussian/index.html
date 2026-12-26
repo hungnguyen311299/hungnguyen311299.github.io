@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WaveletGaussian | ICASSP 2026</title>
+<title>WaveletGaussian (ICASSP 2026)</title>
 <meta name="description" content="WaveletGaussian: wavelet-domain diffusion for sparse-view 3D Gaussian object reconstruction (ICASSP 2026).">
 <meta property="og:title" content="WaveletGaussian: Wavelet-domain Diffusion for Sparse-view 3D Gaussian Object Reconstruction">
 <meta property="og:description" content="Sparse-view 3D Gaussian object reconstruction with diffusion repairs in the wavelet domain. ICASSP 2026.">
@@ -20,13 +20,13 @@
   header { text-align: center; margin-bottom: 36px; }
   .seal { width: 160px; height: 160px; display: block; margin: 16px auto 6px; }
   .title-row { width: calc(100vw - 32px); max-width: 1600px; position: relative; left: 50%; transform: translateX(-50%); }
-  h1 { font-size: clamp(1.3rem, 2.15vw, 2.4rem); line-height: 1.25; margin: 0 0 20px; }
-  h2 { font-size: 1.35rem; margin: 44px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-  .authors { font-size: 1.35rem; margin: 0 0 6px; }
+  h1 { font-size: clamp(1.3rem, 2.15vw, 2.4rem); line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 1.8rem; margin: 44px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .authors { font-size: clamp(1.1rem, 1.6vw, 1.75rem); margin: 0 0 6px; }
   .authors a { color: var(--accent); text-decoration: none; }
   .authors a:hover { text-decoration: underline; }
-  .affil { color: var(--muted); margin: 0; font-size: 1.2rem; }
-  .venue { font-weight: 600; margin: 8px 0 0; font-size: 1.3rem; }
+  .affil { color: var(--muted); margin: 0; font-size: clamp(1rem, 1.4vw, 1.5rem); }
+  .venue { font-weight: 600; margin: 0 0 14px; font-size: clamp(1.2rem, 1.85vw, 2.05rem); }
   .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
   .buttons a { background: var(--button); color: #ffffff; text-decoration: none; padding: 10px 24px;
                border-radius: 999px; font-weight: 600; font-size: 1.12rem; }
@@ -34,13 +34,13 @@
   p { margin: 0 0 14px; }
   video { width: 100%; display: block; border-radius: 8px; background: #ffffff; }
   .table-wrap { overflow-x: auto; margin: 10px 0 6px; }
-  .wide { width: calc(100vw - 32px); max-width: 1180px; position: relative; left: 50%; transform: translateX(-50%); }
   p a { color: var(--accent); text-decoration: none; }
   p a:hover { text-decoration: underline; }
-  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-  th, td { padding: 6px 7px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 5px 5px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
   thead th { background: var(--head); color: #ffffff; font-weight: 600; border-bottom: 1px solid #444c56; }
-  thead th.wrap { white-space: normal; min-width: 92px; line-height: 1.25; }
+  thead th.wrap { white-space: normal; min-width: 64px; line-height: 1.2; }
+  td.method { white-space: normal; min-width: 92px; }
   td:first-child, th:first-child { text-align: left; }
   tr.ours td { background: var(--soft); }
   .group { border-left: 1px solid var(--line); }
@@ -64,27 +64,26 @@
 
 <header>
   <div class="title-row"><h1>WaveletGaussian: Wavelet-domain Diffusion for Sparse-view 3D Gaussian Object Reconstruction</h1></div>
+  <p class="venue">ICASSP 2026</p>
   <p class="authors"><a href="/">Hung Nguyen</a>, <a href="https://blarklee.github.io/">Runfa Li</a>, <a href="https://www.linkedin.com/in/le-dinh-an/">An Le</a>,
     <a href="https://jacobsschool.ucsd.edu/people/profile/truong-q-nguyen">Truong Nguyen</a></p>
   <p class="affil">Video Processing Lab, University of California San Diego</p>
   <img class="seal" src="ucsd_seal.png" width="160" height="160" alt="UC San Diego seal">
-  <p class="venue">ICASSP 2026</p>
   <div class="buttons">
     <a href="https://arxiv.org/abs/2509.19073">Paper</a>
     <a href="/files/icassp26.pdf">Poster</a>
+    <a href="https://github.com/hungnguyen311299/WaveletGaussian">Code</a>
     <a href="#bibtex">BibTeX</a>
   </div>
 </header>
 
 <h2>Introduction</h2>
-<p><a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">3D Gaussian Splatting (3DGS)</a> reconstructs an object in a few minutes, but from only a handful of input views, its renderings of unseen
-viewpoints are heavily corrupted. Diffusion-based methods such as <a href="https://gaussianobject.github.io/">GaussianObject</a> fix this with diffusion repair: a diffusion
-model is fine-tuned on scene-specific pairs of corrupted and clean images, then repairs corrupted renderings of novel
-views, and the repaired images supervise the 3DGS as pseudo ground truths. This reconstructs objects with high fidelity
-from very few views, but fine-tuning and running the diffusion model stretch the training from a few minutes to about
-half an hour. We propose WaveletGaussian, which runs diffusion only on the half-resolution LL wavelet subband, while the
-high frequencies are repaired with a lightweight U-Net. It cuts total training time while improving quality over the
-closest RGB diffusion-based baseline, GaussianObject.</p>
+<p>Sparse-view <a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">3D Gaussian Splatting (3DGS)</a>
+trains in a few minutes, but renders unseen viewpoints with heavy artifacts. Diffusion-based methods such as
+<a href="https://gaussianobject.github.io/">GaussianObject</a> repair these renderings with a fine-tuned diffusion model
+and train on them as pseudo ground truths, thus emulating dense-view training, but this stretches training to about half
+an hour. WaveletGaussian runs diffusion only on the half-resolution LL wavelet subband and repairs the high frequencies
+with a lightweight U-Net, cutting total training time while improving quality over GaussianObject.</p>
 
 <h2>Overview</h2>
 <video controls preload="none" poster="videos/framework.jpg">
@@ -93,7 +92,7 @@ closest RGB diffusion-based baseline, GaussianObject.</p>
 </video>
 
 <h2>Quantitative Results</h2>
-<div class="table-wrap wide">
+<div class="table-wrap">
 <table>
   <thead>
     <tr><th rowspan="2">Method</th><th colspan="5" class="group"><a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a></th><th colspan="5" class="group"><a href="https://omniobject3d.github.io/">OmniObject3D</a></th></tr>
@@ -142,11 +141,11 @@ const DIGITS = [2, 3, 3, 1, 1];
     let txt = v === null ? "–" : v.toFixed(DIGITS[i]);
     if (v !== null && v === best) txt = `<b>${txt}</b>`;
     if (i >= 3 && r[0].startsWith("WaveletGaussian") && v !== null)  // reduction vs. GaussianObject
-      txt += ` <span class="cut">(−${Math.round(100 * (1 - v / base[d][i]))}%)</span>`;
+      txt += `<br><span class="cut">(−${Math.round(100 * (1 - v / base[d][i]))}%)</span>`;
     return `<td${i === 0 ? ' class="group"' : ""}>${txt}</td>`;
   };
   document.getElementById("results-body").innerHTML = RESULTS.map(r =>
-    `<tr${r[0].startsWith("WaveletGaussian") ? ' class="ours"' : ""}><td>${r[0]}</td>` +
+    `<tr${r[0].startsWith("WaveletGaussian") ? ' class="ours"' : ""}><td class="method">${r[0]}</td>` +
     [1, 2].map(d => [0, 1, 2, 3, 4].map(i => cell(r, d, i)).join("")).join("") + "</tr>").join("");
 })();
 

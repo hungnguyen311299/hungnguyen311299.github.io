@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaveletGaussian | ICASSP 2026</title>
+<meta name="description" content="WaveletGaussian: wavelet-domain diffusion for sparse-view 3D Gaussian object reconstruction (ICASSP 2026).">
+<meta property="og:title" content="WaveletGaussian: Wavelet-domain Diffusion for Sparse-view 3D Gaussian Object Reconstruction">
+<meta property="og:description" content="Sparse-view 3D Gaussian object reconstruction with diffusion repairs in the wavelet domain. ICASSP 2026.">
+<meta property="og:image" content="https://hungnguyen311299.github.io/projects/waveletgaussian/framework.png">
+<link rel="icon" href="/images/favicon-32x32.png">
+<style>
+  :root { --text: #1f2328; --muted: #59636e; --line: #d8dee4; --soft: #f6f8fa; --accent: #1a5fb4; --button: #24292f;
+          --head: #2d333b; }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body { overflow-x: hidden; margin: 0; background: #ffffff; color: var(--text);
+         font: 18px/1.6 "Times New Roman", Times, "Liberation Serif", serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 48px 16px 64px; }
+  header { text-align: center; margin-bottom: 36px; }
+  .seal { width: 160px; height: 160px; display: block; margin: 16px auto 6px; }
+  .title-row { width: calc(100vw - 32px); max-width: 1600px; position: relative; left: 50%; transform: translateX(-50%); }
+  h1 { font-size: clamp(1.3rem, 2.15vw, 2.4rem); line-height: 1.25; margin: 0 0 20px; }
+  h2 { font-size: 1.35rem; margin: 44px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .authors { font-size: 1.35rem; margin: 0 0 6px; }
+  .authors a { color: var(--accent); text-decoration: none; }
+  .authors a:hover { text-decoration: underline; }
+  .affil { color: var(--muted); margin: 0; font-size: 1.2rem; }
+  .venue { font-weight: 600; margin: 8px 0 0; font-size: 1.3rem; }
+  .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+  .buttons a { background: var(--button); color: #ffffff; text-decoration: none; padding: 10px 24px;
+               border-radius: 999px; font-weight: 600; font-size: 1.12rem; }
+  .buttons a:hover { opacity: 0.85; }
+  p { margin: 0 0 14px; }
+  video { width: 100%; display: block; border-radius: 8px; background: #ffffff; }
+  .table-wrap { overflow-x: auto; margin: 10px 0 6px; }
+  .wide { width: calc(100vw - 32px); max-width: 1180px; position: relative; left: 50%; transform: translateX(-50%); }
+  p a { color: var(--accent); text-decoration: none; }
+  p a:hover { text-decoration: underline; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 7px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  thead th { background: var(--head); color: #ffffff; font-weight: 600; border-bottom: 1px solid #444c56; }
+  thead th.wrap { white-space: normal; min-width: 92px; line-height: 1.25; }
+  td:first-child, th:first-child { text-align: left; }
+  tr.ours td { background: var(--soft); }
+  .group { border-left: 1px solid var(--line); }
+  thead .group { border-left: 1px solid #57606a; }
+  thead a { color: #ffffff; text-decoration: underline; text-underline-offset: 2px; }
+  td a { color: var(--accent); text-decoration: none; }
+  td a:hover { text-decoration: underline; }
+  .cut { color: #1a7f37; font-size: 0.85em; }
+  .scenes { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
+  .scenes button { border: 1px solid var(--line); background: #ffffff; color: var(--text); border-radius: 999px;
+                   padding: 4px 12px; font: inherit; font-size: 0.9rem; cursor: pointer; }
+  .scenes button[aria-pressed="true"] { background: var(--button); color: #ffffff; border-color: var(--button); }
+  pre { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 14px; overflow-x: auto;
+        font-size: 0.85rem; line-height: 1.45; }
+  footer { color: var(--muted); font-size: 0.88rem; text-align: center; margin-top: 48px; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="title-row"><h1>WaveletGaussian: Wavelet-domain Diffusion for Sparse-view 3D Gaussian Object Reconstruction</h1></div>
+  <p class="authors"><a href="/">Hung Nguyen</a>, <a href="https://blarklee.github.io/">Runfa Li</a>, <a href="https://www.linkedin.com/in/le-dinh-an/">An Le</a>,
+    <a href="https://jacobsschool.ucsd.edu/people/profile/truong-q-nguyen">Truong Nguyen</a></p>
+  <p class="affil">Video Processing Lab, University of California San Diego</p>
+  <img class="seal" src="ucsd_seal.png" width="160" height="160" alt="UC San Diego seal">
+  <p class="venue">ICASSP 2026</p>
+  <div class="buttons">
+    <a href="https://arxiv.org/abs/2509.19073">Paper</a>
+    <a href="/files/icassp26.pdf">Poster</a>
+    <a href="#bibtex">BibTeX</a>
+  </div>
+</header>
+
+<h2>Introduction</h2>
+<p><a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">3D Gaussian Splatting (3DGS)</a> reconstructs an object in a few minutes, but from only a handful of input views, its renderings of unseen
+viewpoints are heavily corrupted. Diffusion-based methods such as <a href="https://gaussianobject.github.io/">GaussianObject</a> fix this with diffusion repair: a diffusion
+model is fine-tuned on scene-specific pairs of corrupted and clean images, then repairs corrupted renderings of novel
+views, and the repaired images supervise the 3DGS as pseudo ground truths. This reconstructs objects with high fidelity
+from very few views, but fine-tuning and running the diffusion model stretch the training from a few minutes to about
+half an hour. We propose WaveletGaussian, which runs diffusion only on the half-resolution LL wavelet subband, while the
+high frequencies are repaired with a lightweight U-Net. It cuts total training time while improving quality over the
+closest RGB diffusion-based baseline, GaussianObject.</p>
+
+<h2>Overview</h2>
+<video controls preload="none" poster="videos/framework.jpg">
+  <source src="videos/framework.mp4" type="video/mp4">
+  <track kind="captions" src="videos/framework.vtt" srclang="en" label="English">
+</video>
+
+<h2>Quantitative Results</h2>
+<div class="table-wrap wide">
+<table>
+  <thead>
+    <tr><th rowspan="2">Method</th><th colspan="5" class="group"><a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a></th><th colspan="5" class="group"><a href="https://omniobject3d.github.io/">OmniObject3D</a></th></tr>
+    <tr><th class="group">PSNR (↑)</th><th>SSIM (↑)</th><th>LPIPS (↓)</th><th class="wrap">Diffusion fine-tuning time (min) (↓)</th><th class="wrap">Total training time (min) (↓)</th>
+        <th class="group">PSNR (↑)</th><th>SSIM (↑)</th><th>LPIPS (↓)</th><th class="wrap">Diffusion fine-tuning time (min) (↓)</th><th class="wrap">Total training time (min) (↓)</th></tr>
+  </thead>
+  <tbody id="results-body"></tbody>
+</table>
+</div>
+
+<h2>Qualitative Results</h2>
+<div class="scenes" id="scene-buttons" role="group" aria-label="Choose a scene"></div>
+<video id="scene-video" autoplay muted loop playsinline preload="auto" poster="videos/bonsai.jpg">
+  <source src="videos/bonsai.mp4" type="video/mp4">
+</video>
+
+<h2 id="bibtex">BibTeX</h2>
+<pre>@inproceedings{nguyen2026waveletgaussian,
+  title     = {WaveletGaussian: Wavelet-domain Diffusion for Sparse-view 3D Gaussian Object Reconstruction},
+  author    = {Nguyen, Hung and Li, Runfa and Le, An and Nguyen, Truong},
+  booktitle = {IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)},
+  pages     = {9892--9896},
+  year      = {2026},
+  doi       = {10.1109/ICASSP55912.2026.11460897}
+}</pre>
+
+<footer><a href="/publications/">Back to publications</a></footer>
+</main>
+
+<script>
+// Per dataset: [PSNR, SSIM, LPIPS, diffusion fine-tuning time (min), total training time (min)]; null = not available
+const RESULTS = [
+  ['<a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">3DGS</a>', [20.31, 0.899, 0.108, null, null], [17.29, 0.930, 0.086, null, null]],
+  ['<a href="https://zehaozhu.github.io/FSGS/">FSGS</a>', [21.07, 0.910, 0.095, null, null], [24.71, 0.955, 0.063, null, null]],
+  ['<a href="https://gaussianobject.github.io/">GaussianObject</a>', [24.81, 0.934, 0.050, 13.0, 33.8], [30.75, 0.975, 0.021, 13.0, 33.4]],
+  ["WaveletGaussian (ours)", [25.15, 0.934, 0.054, 5.9, 23.2],  [31.12, 0.975, 0.023, 5.7, 18.6]],
+];
+const LOWER = [false, false, true, true, true];
+const DIGITS = [2, 3, 3, 1, 1];
+(function () {
+  const base = RESULTS.find(r => r[0].includes("GaussianObject<"));
+  const cell = (r, d, i) => {
+    const vals = RESULTS.map(x => x[d][i]).filter(v => v !== null);
+    const best = LOWER[i] ? Math.min(...vals) : Math.max(...vals);
+    const v = r[d][i];
+    let txt = v === null ? "–" : v.toFixed(DIGITS[i]);
+    if (v !== null && v === best) txt = `<b>${txt}</b>`;
+    if (i >= 3 && r[0].startsWith("WaveletGaussian") && v !== null)  // reduction vs. GaussianObject
+      txt += ` <span class="cut">(−${Math.round(100 * (1 - v / base[d][i]))}%)</span>`;
+    return `<td${i === 0 ? ' class="group"' : ""}>${txt}</td>`;
+  };
+  document.getElementById("results-body").innerHTML = RESULTS.map(r =>
+    `<tr${r[0].startsWith("WaveletGaussian") ? ' class="ours"' : ""}><td>${r[0]}</td>` +
+    [1, 2].map(d => [0, 1, 2, 3, 4].map(i => cell(r, d, i)).join("")).join("") + "</tr>").join("");
+})();
+
+// scene selector (metrics and training times are shown in each video)
+const SCENES = ["bonsai", "garden", "kitchen", "backpack_016", "box_043", "broccoli_003", "corn_007", "dinosaur_006",
+  "flower_pot_007", "gloves_009_1080", "guitar_002", "hamburger_012", "picnic_basket_009", "pineapple_013",
+  "sandwich_003", "suitcase_006", "timer_010_1080", "toy_plane_005", "toy_truck_037", "vase_012"];
+const pretty = id => { const s = id.replace(/(_\d+)+$/, "").replace(/_/g, " "); return s[0].toUpperCase() + s.slice(1); };
+const buttons = document.getElementById("scene-buttons");
+const video = document.getElementById("scene-video");
+function show(id) {
+  video.poster = `videos/${id}.jpg`;
+  video.src = `videos/${id}.mp4`;
+  video.play().catch(() => {});
+  for (const b of buttons.querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.id === id);
+}
+for (const id of SCENES) {
+  const b = document.createElement("button");
+  b.type = "button"; b.dataset.id = id; b.textContent = pretty(id);
+  b.addEventListener("click", () => show(id));
+  buttons.appendChild(b);
+}
+show("bonsai");
+</script>
+</body>
+</html>

@@ -58,7 +58,7 @@ author_profile: true
   <div style="font-size: 18px; line-height: 1.4;">
     <strong>Learnable Multi-level Discrete Wavelet Transforms for 3D Gaussian Splatting Frequency Modulation</strong><br/>
     <strong>Hung Nguyen</strong>, An Le, Truong Nguyen<br/>
-    <em>European Conference on Signal Processing (EUSIPCO)</em>, 2026. <a href="https://arxiv.org/abs/2602.14199">[paper]</a> <a href="/files/eusipco26.pdf">[poster]</a>
+    <em>European Conference on Signal Processing (EUSIPCO)</em>, 2026. <a href="/projects/autoopti3dgsplus/">[project page]</a> <a href="https://arxiv.org/abs/2602.14199">[paper]</a> <a href="/files/eusipco26.pdf">[poster]</a> <a href="https://github.com/hungnguyen311299/AutoOpti3DGS">[code]</a>
   </div>
 </td>
 </tr>

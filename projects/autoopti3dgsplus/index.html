@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learnable Multi-level Discrete Wavelet Transforms for 3D Gaussian Splatting Frequency Modulation (EUSIPCO 2026)</title>
+<meta name="description" content="Learnable multi-level discrete wavelet transforms for 3D Gaussian Splatting frequency modulation (EUSIPCO 2026).">
+<meta property="og:title" content="Learnable Multi-level Discrete Wavelet Transforms for 3D Gaussian Splatting Frequency Modulation">
+<meta property="og:description" content="Fewer Gaussians for 3D Gaussian Splatting, by learning when to show fine detail during training. EUSIPCO 2026.">
+<meta property="og:image" content="https://hungnguyen311299.github.io/projects/autoopti3dgsplus/framework.png">
+<link rel="icon" href="/images/favicon-32x32.png">
+<style>
+  :root { --text: #1f2328; --muted: #59636e; --line: #d8dee4; --soft: #f6f8fa; --accent: #1a5fb4; --button: #24292f;
+          --head: #2d333b; }
+  * { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body { overflow-x: hidden; margin: 0; background: #ffffff; color: var(--text);
+         font: 18px/1.6 "Times New Roman", Times, "Liberation Serif", serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 48px 16px 64px; }
+  header { text-align: center; margin-bottom: 36px; }
+  .seal { width: 160px; height: 160px; display: block; margin: 16px auto 6px; }
+  .title-row { width: calc(100vw - 32px); max-width: 1600px; position: relative; left: 50%; transform: translateX(-50%); }
+  h1 { font-size: clamp(1.3rem, 2.15vw, 2.4rem); line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 1.8rem; margin: 44px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .authors { font-size: clamp(1.1rem, 1.6vw, 1.75rem); margin: 0 0 6px; }
+  .authors a { color: var(--accent); text-decoration: none; }
+  .authors a:hover { text-decoration: underline; }
+  .affil { color: var(--muted); margin: 0; font-size: clamp(1rem, 1.4vw, 1.5rem); }
+  .venue { font-weight: 600; margin: 0 0 14px; font-size: clamp(1.2rem, 1.85vw, 2.05rem); }
+  .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+  .buttons a { background: var(--button); color: #ffffff; text-decoration: none; padding: 10px 24px;
+               border-radius: 999px; font-weight: 600; font-size: 1.12rem; }
+  .buttons a:hover { opacity: 0.85; }
+  p { margin: 0 0 14px; }
+  video { width: 100%; display: block; border-radius: 8px; background: #ffffff; }
+  .table-wrap { overflow-x: auto; margin: 10px 0 6px; }
+  p a { color: var(--accent); text-decoration: none; }
+  p a:hover { text-decoration: underline; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+  th, td { padding: 5px 5px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  thead th { background: var(--head); color: #ffffff; font-weight: 600; border-bottom: 1px solid #444c56; }
+  thead th.wrap { white-space: normal; min-width: 64px; line-height: 1.2; }
+  td.method { white-space: normal; min-width: 92px; }
+  td:first-child, th:first-child { text-align: left; }
+  tr.ours td { background: var(--soft); }
+  .group { border-left: 1px solid var(--line); }
+  thead .group { border-left: 1px solid #57606a; }
+  thead a { color: #ffffff; text-decoration: underline; text-underline-offset: 2px; }
+  td a { color: var(--accent); text-decoration: none; }
+  td a:hover { text-decoration: underline; }
+  .cut { color: #1a7f37; font-size: 0.85em; }
+  .scenes { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 14px; }
+  .scenes button { border: 1px solid var(--line); background: #ffffff; color: var(--text); border-radius: 999px;
+                   padding: 4px 12px; font: inherit; font-size: 0.9rem; cursor: pointer; }
+  .scenes button[aria-pressed="true"] { background: var(--button); color: #ffffff; border-color: var(--button); }
+  pre { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 14px; overflow-x: auto;
+        font-size: 0.85rem; line-height: 1.45; }
+  footer { color: var(--muted); font-size: 0.88rem; text-align: center; margin-top: 48px; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div class="title-row"><h1>Learnable Multi-level Discrete Wavelet Transforms for 3D Gaussian Splatting Frequency Modulation</h1></div>
+  <p class="venue">EUSIPCO 2026</p>
+  <p class="authors"><a href="/">Hung Nguyen</a>, <a href="https://www.linkedin.com/in/le-dinh-an/">An Le</a>,
+    <a href="https://jacobsschool.ucsd.edu/people/profile/truong-q-nguyen">Truong Nguyen</a></p>
+  <p class="affil">Video Processing Lab, University of California San Diego</p>
+  <img class="seal" src="ucsd_seal.png" width="160" height="160" alt="UC San Diego seal">
+  <div class="buttons">
+    <a href="https://arxiv.org/abs/2602.14199">Paper</a>
+    <a href="/files/eusipco26.pdf">Poster</a>
+    <a href="https://github.com/hungnguyen311299/AutoOpti3DGS">Code</a>
+    <a href="#bibtex">BibTeX</a>
+  </div>
+</header>
+
+<h2>Introduction</h2>
+<p><a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">3D Gaussian Splatting (3DGS)</a> reconstructs 3D
+scenes with photorealistic quality, but the number of Gaussians often grows quickly during training, which raises memory
+and storage costs, thus hindering scalability. <a href="https://doi.org/10.1145/3756863.3769707">Opti3DGS</a> slows this
+growth by training on blurred images first and sharpening them based on a fixed schedule.
+<a href="https://arxiv.org/abs/2506.23042">AutoOpti3DGS</a> learns the schedule instead, with a 1-level discrete wavelet
+transform (DWT). We extend it to a multi-level DWT, which gives even coarser images early in training, and learn a single
+scaling parameter instead of the full high-pass filter. Our method uses 20–23% fewer Gaussians than vanilla 3DGS at
+similar PSNR.</p>
+
+<h2>Overview</h2>
+<video controls preload="none" poster="videos/overview.jpg">
+  <source src="videos/overview.mp4" type="video/mp4">
+  <track kind="captions" src="videos/overview.vtt" srclang="en" label="English">
+</video>
+
+<h2>Quantitative Results</h2>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th rowspan="2">Method</th><th colspan="5" class="group"><a href="https://bmild.github.io/llff/">LLFF</a> (3 views)</th><th colspan="5" class="group"><a href="https://jonbarron.info/mipnerf360/">Mip-NeRF 360</a> (12 views)</th></tr>
+    <tr><th class="group">PSNR (↑)</th><th>SSIM (↑)</th><th>LPIPS (↓)</th><th class="wrap">Gaussians (↓)</th><th class="wrap">Training time (s) (↓)</th>
+        <th class="group">PSNR (↑)</th><th>SSIM (↑)</th><th>LPIPS (↓)</th><th class="wrap">Gaussians (↓)</th><th class="wrap">Training time (s) (↓)</th></tr>
+  </thead>
+  <tbody id="results-body"></tbody>
+</table>
+</div>
+
+<h2>Qualitative Results</h2>
+<div class="scenes" id="scene-buttons" role="group" aria-label="Choose a scene"></div>
+<video id="scene-video" autoplay muted loop playsinline preload="auto" poster="videos/fern.jpg">
+  <source src="videos/fern.mp4" type="video/mp4">
+</video>
+
+<h2 id="bibtex">BibTeX</h2>
+<pre>@inproceedings{nguyen2026learnable,
+  title     = {Learnable Multi-level Discrete Wavelet Transforms for 3D Gaussian Splatting Frequency Modulation},
+  author    = {Nguyen, Hung and Le, An and Nguyen, Truong},
+  booktitle = {European Signal Processing Conference (EUSIPCO)},
+  year      = {2026}
+}</pre>
+
+<footer><a href="/publications/">Back to publications</a></footer>
+</main>
+
+<script>
+// Per dataset: [PSNR, SSIM, LPIPS, Gaussians (K), training time (s)]
+const RESULTS = [
+  ['<a href="https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/">3DGS</a>', [20.32, 0.706, 0.196, 271, 57], [19.22, 0.564, 0.348, 685, 98]],
+  ['<a href="https://doi.org/10.1145/3756863.3769707">Opti3DGS</a>', [19.53, 0.658, 0.227, 243, 52], [19.06, 0.551, 0.358, 602, 89]],
+  ["Ours", [20.28, 0.685, 0.224, 217, 66], [19.28, 0.550, 0.377, 529, 100]],
+];
+const LOWER = [false, false, true, true, true];
+const DIGITS = [2, 3, 3, 0, 0];
+(function () {
+  const cell = (r, d, i) => {
+    const vals = RESULTS.map(x => x[d][i]);
+    const best = LOWER[i] ? Math.min(...vals) : Math.max(...vals);
+    const v = r[d][i];
+    let txt = v.toFixed(DIGITS[i]) + (i === 3 ? "K" : "");
+    if (v === best) txt = `<b>${txt}</b>`;
+    if (i === 3 && r !== RESULTS[0])  // reduction vs. 3DGS
+      txt += `<br><span class="cut">(−${Math.round(100 * (1 - v / RESULTS[0][d][i]))}%)</span>`;
+    return `<td${i === 0 ? ' class="group"' : ""}>${txt}</td>`;
+  };
+  document.getElementById("results-body").innerHTML = RESULTS.map(r =>
+    `<tr${r[0].startsWith("Ours") ? ' class="ours"' : ""}><td class="method">${r[0]}</td>` +
+    [1, 2].map(d => [0, 1, 2, 3, 4].map(i => cell(r, d, i)).join("")).join("") + "</tr>").join("");
+})();
+
+// scene selector (metrics and Gaussian counts are shown in each video)
+const SCENES = ["fern", "flower", "fortress", "horns", "leaves", "orchids", "room", "trex",
+  "bicycle", "bonsai", "counter", "garden", "kitchen", "room360", "stump"];
+const NAMES = { trex: "T-rex", room360: "Room (360)" };
+const pretty = id => NAMES[id] || id[0].toUpperCase() + id.slice(1);
+const buttons = document.getElementById("scene-buttons");
+const video = document.getElementById("scene-video");
+function show(id) {
+  video.poster = `videos/${id}.jpg`;
+  video.src = `videos/${id}.mp4`;
+  video.play().catch(() => {});
+  for (const b of buttons.querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.id === id);
+}
+for (const id of SCENES) {
+  const b = document.createElement("button");
+  b.type = "button"; b.dataset.id = id; b.textContent = pretty(id);
+  b.addEventListener("click", () => show(id));
+  buttons.appendChild(b);
+}
+show("fern");
+</script>
+</body>
+</html>

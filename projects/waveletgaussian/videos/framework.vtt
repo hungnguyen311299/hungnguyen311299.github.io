@@ -1,82 +1,90 @@
 WEBVTT
 
 1
-00:00:00.500 --> 00:00:10.600
-WaveletGaussian reconstructs 3D objects from only four input views, matching or exceeding the quality of the closest baseline, GaussianObject.
+00:00:00.500 --> 00:00:08.250
+With only four input views, plain 3D Gaussian Splatting trains in minutes, but leaves objects blurry and distorted.
 
 2
-00:00:10.900 --> 00:00:22.700
-It cuts the average training time from about 34 to 23 minutes on the Mip-NeRF 360 dataset, and from 33 to 19 minutes on the OmniObject3D dataset.
+00:00:08.550 --> 00:00:15.250
+Diffusion-based repair, as in GaussianObject, fixes these artifacts, but takes about half an hour.
 
 3
-00:00:23.900 --> 00:00:25.475
-How does it work?
+00:00:15.550 --> 00:00:21.700
+WaveletGaussian matches or exceeds the quality of the closest baseline, GaussianObject.
 
 4
-00:00:25.775 --> 00:00:35.850
-Like GaussianObject, WaveletGaussian repairs corrupted renderings with a diffusion model, but it does the repair in the wavelet domain, at half the resolution.
+00:00:22.000 --> 00:00:33.775
+It cuts the average training time from about 34 to 23 minutes on the Mip-NeRF 360 dataset, and from 32 to 19 minutes on the OmniObject3D dataset.
 
 5
-00:00:36.150 --> 00:00:38.350
-The framework has four stages.
+00:00:34.975 --> 00:00:36.550
+How does it work?
 
 6
-00:00:39.550 --> 00:00:41.800
-Stage one: coarse training.
+00:00:36.850 --> 00:00:46.925
+Like GaussianObject, WaveletGaussian repairs corrupted renderings with a diffusion model, but it does the repair in the wavelet domain, at half the resolution.
 
 7
-00:00:42.100 --> 00:00:48.400
-A 3D Gaussian Splatting model is trained on the sparse input views and terminated early.
+00:00:47.225 --> 00:00:49.425
+The framework has four stages.
 
 8
-00:00:48.700 --> 00:00:59.100
-It captures the overall geometry, but because of the early termination and the sparse input views, its renderings are corrupted, even at the known viewpoints.
+00:00:50.625 --> 00:00:52.875
+Stage one: coarse training.
 
 9
-00:01:00.300 --> 00:01:02.900
-Stage two: dataset creation.
+00:00:53.175 --> 00:00:59.475
+A 3D Gaussian Splatting model is trained on the sparse input views and terminated early.
 
 10
-00:01:03.200 --> 00:01:06.725
-A second model is trained solely to create data.
+00:00:59.775 --> 00:01:10.175
+It captures the overall geometry, but because of the early termination and the sparse input views, its renderings are corrupted, even at the known viewpoints.
 
 11
-00:01:07.025 --> 00:01:13.450
-Random regions of the input views are masked out during its training, so its renderings are corrupted.
+00:01:11.375 --> 00:01:13.975
+Stage two: dataset creation.
 
 12
-00:01:13.750 --> 00:01:20.375
-Each corrupted rendering, paired with its clean input view, forms a training pair for the diffusion model.
+00:01:14.275 --> 00:01:17.800
+A second model is trained solely to create data.
 
 13
-00:01:20.675 --> 00:01:26.300
-To work in the wavelet domain, all these images are then split into wavelet subbands.
+00:01:18.100 --> 00:01:24.525
+Random regions of the input views are masked out during its training, so its renderings are corrupted.
 
 14
-00:01:27.500 --> 00:01:30.300
-Stage three: diffusion fine-tuning.
+00:01:24.825 --> 00:01:31.450
+Each corrupted rendering, paired with its clean input view, forms a training pair for the diffusion model.
 
 15
-00:01:30.600 --> 00:01:38.025
-A diffusion model learns to repair the low-frequency subband, from the masked renderings and their clean counterparts.
+00:01:31.750 --> 00:01:37.375
+To work in the wavelet domain, all these images are then split into wavelet subbands.
 
 16
-00:01:38.325 --> 00:01:45.825
-A lightweight U-Net learns to repair the high-frequency subbands, from the coarse model's renderings and the input views.
+00:01:38.575 --> 00:01:41.375
+Stage three: diffusion fine-tuning.
 
 17
-00:01:47.025 --> 00:01:49.300
-Stage four: fine training.
+00:01:41.675 --> 00:01:49.100
+A diffusion model learns to repair the low-frequency subband, from the masked renderings and their clean counterparts.
 
 18
-00:01:49.600 --> 00:01:52.550
-The coarse model from stage one is refined.
+00:01:49.400 --> 00:01:56.900
+A lightweight U-Net learns to repair the high-frequency subbands, from the coarse model's renderings and the input views.
 
 19
-00:01:52.850 --> 00:02:02.825
-Its novel views are split into subbands and repaired by the two networks, and the inverse wavelet transform turns them back into full-resolution images.
+00:01:58.100 --> 00:02:00.375
+Stage four: fine training.
 
 20
-00:02:03.125 --> 00:02:12.525
+00:02:00.675 --> 00:02:03.625
+The coarse model from stage one is refined.
+
+21
+00:02:03.925 --> 00:02:13.900
+Its novel views are split into subbands and repaired by the two networks, and the inverse wavelet transform turns them back into full-resolution images.
+
+22
+00:02:14.200 --> 00:02:23.600
 These images serve as pseudo ground truths, alongside the actual ground truths of the known input views, thus emulating dense-view scenarios.
 

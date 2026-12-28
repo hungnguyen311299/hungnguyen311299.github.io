@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:12.127
+3D Gaussian Splatting reconstructs 3D scenes with photorealistic quality, but the number of Gaussians often grows quickly during training, which raises memory and storage costs.
+
+2
+00:00:12.427 --> 00:00:19.456
+Opti3DGS slows this growth by training on blurred images first, and sharpening them on a fixed schedule.
+
+3
+00:00:19.756 --> 00:00:30.815
+AutoOpti3DGS learns the schedule instead. On average, it uses the fewest Gaussians of the three, at a PSNR similar to 3D Gaussian Splatting.
+
+4
+00:00:31.115 --> 00:00:46.139
+It cuts the average number of Gaussians from 271 to 223 thousand on the LLFF dataset, and from 685 to 583 thousand on the Mip-NeRF 360 dataset.
+
+5
+00:00:47.339 --> 00:00:48.295
+How does it work?
+
+6
+00:00:48.595 --> 00:00:57.541
+AutoOpti3DGS hides the fine details of the training images at first, and brings them back gradually as training progresses.
+
+7
+00:00:57.841 --> 00:00:59.164
+It has three stages.
+
+8
+00:01:00.364 --> 00:01:02.675
+Stage one: wavelet decomposition.
+
+9
+00:01:02.975 --> 00:01:14.285
+The discrete wavelet transform splits each training image into one low-frequency subband, which holds the coarse structure, and three high-frequency subbands, which hold the fine details.
+
+10
+00:01:15.485 --> 00:01:18.041
+Stage two: learnable high-pass filters.
+
+11
+00:01:18.341 --> 00:01:28.135
+The low-pass filters are frozen, and the high-pass filters of the forward transform are learned. They start at zero, so the high-frequency subbands are empty at first.
+
+12
+00:01:28.435 --> 00:01:34.378
+A wavelet loss then pulls them toward the Haar filters, which would fully recover the original image.
+
+13
+00:01:34.678 --> 00:01:39.094
+As the filters move closer, finer details return to the training images.
+
+14
+00:01:40.294 --> 00:01:42.462
+Stage three: coarse-to-fine training.
+
+15
+00:01:42.762 --> 00:01:49.726
+The inverse transform rebuilds the images from the subbands. Without the high frequencies, these images are coarse.
+
+16
+00:01:50.026 --> 00:01:57.181
+They serve as the ground truths for 3D Gaussian Splatting, so it learns the overall structure first, with few Gaussians.

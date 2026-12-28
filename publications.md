@@ -120,7 +120,7 @@ author_profile: true
   <div style="font-size: 18px; line-height: 1.4;">
     <strong>From Coarse to Fine: Learnable Discrete Wavelet Transforms for Efficient 3D Gaussian Splatting</strong><br/>
     <strong>Hung Nguyen</strong>, An Le, Runfa Li, Truong Nguyen<br/>
-    <em>International Conference on Computer Vision (ICCV) Workshop</em>, 2025. <a href="https://arxiv.org/abs/2506.23042">[paper]</a> <a href="/files/iccvw25.pdf">[poster]</a> <a href="https://github.com/hungnguyen311299/AutoOpti3DGS">[code]</a>
+    <em>International Conference on Computer Vision (ICCV) Workshop</em>, 2025. <a href="/projects/autoopti3dgs/">[project page]</a> <a href="https://arxiv.org/abs/2506.23042">[paper]</a> <a href="/files/iccvw25.pdf">[poster]</a> <a href="https://github.com/hungnguyen311299/AutoOpti3DGS">[code]</a>
   </div>
 </td>
 </tr>
